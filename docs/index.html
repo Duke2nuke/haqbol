@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<meta name="description" content="HaqBol — Bolo, tumhara paisa kahan atka hai? Voice-first diagnosis for pension, PM-KISAN and wages that did not arrive.">
+<title>HaqBol — Mera paisa kab aayega?</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+      </span>
+      <span class="brand-name">HaqBol</span>
+      <span class="brand-tag" data-i18n="brandTag">Bolo, tumhara haq kahan hai</span>
+    </div>
+    <button id="helperToggle" class="helper-toggle" type="button" aria-pressed="false" title="English me dekhein / View in English">
+      <span aria-hidden="true">🌐</span><span class="helper-label">English</span>
+    </button>
+  </header>
+
+  <!-- ============ PROGRESS ============ -->
+  <nav id="progress" class="progress" aria-label="Progress">
+    <span class="step-dot active" data-step="1"></span>
+    <span class="step-dot" data-step="2"></span>
+    <span class="step-dot" data-step="3"></span>
+    <span class="step-dot" data-step="4"></span>
+    <span class="step-dot" data-step="5"></span>
+    <span id="progressLabel" class="progress-label" data-i18n="step1of5">Step 1 / 5</span>
+  </nav>
+
+  <!-- ============ TOAST / ERROR ============ -->
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <main>
+    <!-- ============ SCREEN: HOME ============ -->
+    <section id="screen-home" class="screen active">
+      <h1 class="hero speakable" data-speak="Mera paisa kab aayega?">Mera paisa kab aayega?</h1>
+      <p class="hero-sub speakable" data-i18n="heroSub">Do minute bolo, apni bhasha me. Suno paisa kahan atka hai, aur kya karna hai.</p>
+
+      <div class="mic-wrap">
+        <button id="micStart" class="mic-btn" type="button" aria-label="Bolo — mic shuru karein">
+          <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+        </button>
+        <p id="micStatus" class="mic-status" data-i18n="tapMic">Mic dabayein, phir boliye</p>
+      </div>
+
+      <button id="hearIntro" class="btn btn-ghost speak-btn" type="button">
+        <span aria-hidden="true">🔊</span> <span data-i18n="hearAloud">Suniye — ye kya karta hai</span>
+      </button>
+
+      <div id="noMicNote" class="notice" hidden>
+        <strong data-i18n="noMicTitle">Is browser me mic nahi mila.</strong>
+        <span data-i18n="noMicBody">Aap demo case se bhi poora flow dekh sakte hain, bina bole.</span>
+      </div>
+
+      <h2 class="section-title speakable" data-i18n="demoTitle">Demo case try karein — bina bole</h2>
+      <p class="section-sub" data-i18n="demoSub">Chaar asal jaise case. Ek dabayein, poora flow chalega.</p>
+      <div id="demoCases" class="demo-list"></div>
+
+      <h2 class="section-title speakable" data-i18n="historyTitle">Pichle checks</h2>
+      <p class="section-sub" data-i18n="historySub">Sirf is phone par save hota hai.</p>
+      <div id="historyList" class="history-list"></div>
+      <p id="historyEmpty" class="section-sub" data-i18n="historyEmpty">Abhi koi check nahi hua.</p>
+
+      <p class="honesty speakable" data-i18n="honesty">
+        HaqBol seeded cases par diagnosis karta hai. Ye sarkari treasury ya bank se live juda nahi hai.
+      </p>
+    </section>
+
+    <!-- ============ SCREEN: DETAILS (one thing at a time) ============ -->
+    <section id="screen-details" class="screen">
+      <h2 class="screen-title speakable" data-i18n="detailsTitle">Apne baare me boliye</h2>
+      <p class="screen-sub speakable" data-i18n="detailsSub">Ek-ek karke boliye. Koi lamba number nahi chahiye.</p>
+
+      <p id="wizardPrompt" class="wizard-prompt speakable"></p>
+      <div class="mic-wrap">
+        <button id="wizardMic" class="mic-btn" type="button" aria-label="Boliye">
+          <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+        </button>
+        <p id="liveTranscript" class="live-transcript" hidden></p>
+        <p id="wizardStatus" class="mic-status" data-i18n="tapMic">Mic dabayein, phir boliye</p>
+      </div>
+
+      <div id="wizardField" class="wizard-field"></div>
+
+      <div id="typeFallback" class="notice" hidden>
+        <span data-i18n="typeFallback">Mic uplabdh nahi hai — yahan type karke bhi aage badh sakte hain.</span>
+        <div class="field-row" style="margin-top:10px">
+          <input id="typeName" type="text" placeholder="Naam" aria-label="Naam type karein">
+          <input id="typeVillage" type="text" placeholder="Gaon" aria-label="Gaon type karein">
+        </div>
+      </div>
+
+      <button id="wizardNext" class="btn btn-primary btn-block" type="button" disabled>
+        <span data-i18n="nextBtn">Aage →</span>
+      </button>
+      <button id="wizardBack" class="btn btn-ghost btn-block back-btn" type="button" data-i18n="backBtn">← Wapas</button>
+      <button id="toReadback" class="btn btn-primary btn-block" type="button" hidden>
+        <span data-i18n="continueBtn">Aage badhein →</span>
+      </button>
+    </section>
+
+    <!-- ============ SCREEN: READBACK ============ -->
+    <section id="screen-readback" class="screen">
+      <h2 class="screen-title speakable" data-i18n="readbackTitle">Maine ye suna — sahi hai?</h2>
+      <p class="screen-sub speakable" data-i18n="readbackSub">Har line ko dabakar phir se sun sakte hain.</p>
+      <div id="readbackList" class="readback-list"></div>
+      <button id="confirmDetails" class="btn btn-primary btn-block btn-big" type="button">
+        <span data-i18n="yesCorrect">✓ Haan, sahi hai</span>
+      </button>
+      <button id="confirmVoice" class="btn btn-ghost btn-block" type="button">🎙️ <span data-i18n="confirmVoice">“Haan” bolkar confirm karein</span></button>
+      <button id="redoDetails" class="btn btn-ghost btn-block" type="button" data-i18n="redoBtn">↺ Dobara boliye</button>
+    </section>
+
+    <!-- ============ SCREEN: QUESTIONS ============ -->
+    <section id="screen-questions" class="screen">
+      <h2 class="screen-title speakable" data-i18n="qTitle">Bas 2–3 sawal</h2>
+      <p id="qCounter" class="screen-sub"></p>
+      <div class="question-card">
+        <p id="qText" class="question-text speakable"></p>
+        <p id="qHint" class="question-hint"></p>
+        <p id="qAmbiguous" class="notice" hidden></p>
+      </div>
+      <div id="qYesNo" class="yesno-row">
+        <button id="qYes" class="btn btn-yes btn-big" type="button" data-i18n="yesBtn">✓ Haan</button>
+        <button id="qNo" class="btn btn-no btn-big" type="button" data-i18n="noBtn">✕ Nahi</button>
+      </div>
+      <div id="qNumber" class="number-row" hidden>
+        <button id="numMinus" class="btn btn-num" type="button" aria-label="Kam karein">−</button>
+        <span id="numValue" class="num-value">20</span>
+        <button id="numPlus" class="btn btn-num" type="button" aria-label="Zyada karein">+</button>
+        <span id="numUnit" class="num-unit" data-i18n="daysUnit">din</span>
+        <button id="numMic" class="mic-mini" type="button" aria-label="Boliye">🎙️</button>
+      </div>
+      <button id="qDontKnow" class="btn btn-ghost btn-block" type="button" data-i18n="dontKnowBtn">🤷 Pata nahi</button>
+      <button id="qNext" class="btn btn-primary btn-block" type="button" disabled>
+        <span data-i18n="nextQ">Agla sawal →</span>
+      </button>
+      <p class="screen-sub" data-i18n="qVoiceHint">Ya mic se boliye — “haan” ya “nahi”.</p>
+      <button id="qMic" class="btn btn-ghost btn-block" type="button">🎙️ <span data-i18n="answerByVoice">Jawab bolkar dein</span></button>
+    </section>
+
+    <!-- ============ SCREEN: DIAGNOSIS ============ -->
+    <section id="screen-diagnosis" class="screen">
+      <h2 class="screen-title speakable" data-i18n="diagTitle">Pata chal gaya</h2>
+      <div class="diag-card">
+        <p id="diagStage" class="diag-stage speakable"></p>
+        <p id="diagReason" class="diag-reason speakable"></p>
+        <p id="diagSecondary" class="diag-secondary speakable" hidden></p>
+        <div id="diagComp" class="comp-box" hidden>
+          <p id="diagCompText" class="speakable"></p>
+        </div>
+        <p id="diagAmount" class="diag-amount speakable"></p>
+        <p id="diagKab" class="diag-kab speakable"></p>
+        <p id="diagDue" class="diag-due speakable" hidden></p>
+      </div>
+      <h3 class="section-title speakable" data-i18n="nextStepTitle">Ab kya karna hai — ek kaam</h3>
+      <div class="next-card">
+        <div class="next-row"><span class="next-ic" aria-hidden="true">🏢</span><div><span class="next-label" data-i18n="nOffice">Kahan jana hai</span><span id="nextOffice" class="next-value"></span></div></div>
+        <div class="next-row"><span class="next-ic" aria-hidden="true">📄</span><div><span class="next-label" data-i18n="nPaper">Kya lekar jana hai</span><span id="nextPaper" class="next-value"></span></div></div>
+        <div class="next-row"><span class="next-ic" aria-hidden="true">📅</span><div><span class="next-label" data-i18n="nDay">Kab jana hai</span><span id="nextDay" class="next-value"></span></div></div>
+        <div class="next-row"><span class="next-ic" aria-hidden="true">📞</span><div><span class="next-label" data-i18n="nPhone">Madad ke liye call karein</span><a id="nextPhone" class="next-value phone-link" href="#"></a></div></div>
+      </div>
+      <button id="replayDiag" class="btn btn-ghost btn-block" type="button">🔊 <span data-i18n="replayBtn">Phir se suniye</span></button>
+      <a id="shareWa" class="btn btn-primary btn-block wa-btn" href="#" target="_blank" rel="noopener">💬 <span data-i18n="shareWa">WhatsApp par bhejiye</span></a>
+      <button id="checkAgainBtn" class="btn btn-ghost btn-block" type="button" data-i18n="checkAgainBtn">↺ Phir se check karein</button>
+
+      <div class="reminder-box">
+        <div>
+          <strong class="speakable" data-i18n="remTitle">Yaad dilaun?</strong>
+          <p class="reminder-sub speakable" data-i18n="remSub">Agle deadline se pehle bolkar yaad dila dunga.</p>
+        </div>
+        <button id="reminderToggle" class="toggle" type="button" role="switch" aria-checked="false" aria-label="Reminder"><span class="toggle-knob"></span></button>
+      </div>
+
+      <button id="restartBtn" class="btn btn-primary btn-block" type="button" data-i18n="restartBtn">↺ Naya check karein</button>
+      <p class="honesty speakable" data-i18n="honesty">
+        HaqBol seeded cases par diagnosis karta hai. Ye sarkari treasury ya bank se live juda nahi hai.
+      </p>
+    </section>
+
+    <!-- ============ LOADING OVERLAY ============ -->
+    <div id="loading" class="loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText">Sun raha hoon…</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>HaqBol · India Runs on Voice · Round 2</span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
