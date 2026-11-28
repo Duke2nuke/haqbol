@@ -21,6 +21,12 @@
 
 * { box-sizing: border-box; }
 
+/* Fix: .loading, .number-row, .yesno-row etc. set display:flex/block,
+   which overrides the browser's hidden attribute. Without this rule the
+   loading overlay ("Sun raha hoon…") is visible on page load and never
+   hides. Any element with hidden must stay hidden. */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {

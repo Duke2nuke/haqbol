@@ -43,6 +43,10 @@ def list_cases():
     """The four seeded demo cases. This is all the data the prototype knows."""
     return {
         "honesty_note_hi": (
+            "HaqBol सिर्फ़ seeded डेमो केस पर जाँच करता है। "
+            "यह सरकारी खज़ाने या बैंक से live जुड़ा नहीं है।"
+        ),
+        "honesty_note_hg": (
             "HaqBol seeded cases par diagnosis karta hai. "
             "Ye sarkari treasury ya bank se live juda nahi hai."
         ),

@@ -98,3 +98,15 @@ and the same decision tree runs locally in the browser.
 ## Team
 
 Aarambh Maan Shrestha (lead) + Shourya Pradhan — India Runs on Voice, Round 2.
+
+## Languages
+
+Three languages, same flow. The 🌐 button top-right cycles in order:
+
+- **हिंदी (Devanagari)** — default. Proper Hindi, e.g. “मेरा पैसा कब आएगा?”
+- **English**
+- **Hinglish (Roman Hindi)** — e.g. “Mera paisa kab aayega?”
+
+Voice works in all three: Hindi and Hinglish both listen and speak in
+hi-IN; English in en-IN. Spoken “हाँ / नहीं”, Devanagari digits and
+number words, and Devanagari month names are all understood.
